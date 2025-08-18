@@ -1,15 +1,16 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createAppointment as createAppointmentAPI } from '../services/appointmentService.ts';
-import type { Appointment } from '../types/Appointment';
+import type { AppointmentCreation } from '../types/AppointmentCreation.ts';
 
 export function useCreateAppointment() {
     const queryClient = useQueryClient();
 
     // useMutation returns an object with `mutate` function
     return useMutation({
-        mutationFn: (appointment: Appointment) => createAppointmentAPI(appointment),
+        mutationFn: (appointment: AppointmentCreation) => createAppointmentAPI(appointment),
         onSuccess: () => {
             queryClient.invalidateQueries(['appointments']); // refresh
         },
     });
+
 }

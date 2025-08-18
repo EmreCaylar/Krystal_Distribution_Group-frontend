@@ -1,16 +1,17 @@
 import {useState} from 'react';
+import React from 'react';
 import {Box, Button, MenuItem, TextField} from '@mui/material';
 import PageLayout from '../layouts/PageLayout';
 import {useCreateAppointment} from "../hooks/useCreateAppointment";
-import type {Appointment} from "../types/Appointment.ts";
-import {Material} from "../types/Appointment.ts";
+import type {AppointmentCreation} from "../types/AppointmentCreation.ts";
+import {Material} from "../types/AppointmentCreation.ts";
 
 
 const TruckAppointmentPage = () => {
-    const [form, setForm] = useState<Appointment>({
+    const [form, setForm] = useState<AppointmentCreation>({
         sellerId: '',
         appointmentDateTime: '',
-        licensePlate: '',
+        truck: {licensePlate: ''},
         material: Material.CEMENT, // default option
         amount: 0,
         truckWeightNet: 0,
@@ -49,7 +50,7 @@ const TruckAppointmentPage = () => {
                 <TextField
                     label="License Plate"
                     name="licensePlate"
-                    value={form.licensePlate}
+                    value={form.truck.licensePlate}
                     onChange={handleChange}
                 />
                 <TextField

@@ -1,16 +1,13 @@
-export enum Material {
-    CEMENT = "CEMENT",
-    GYPSIUM = "GYPSIUM",
-    PETCOKE = "Petcoke",
-    IRONORE = "Iron ore",
-    SLAG = "Slag"
-}
-export interface Appointment {
-    sellerId: string;
-    appointmentDateTime: string;
-    licensePlate: string;
-    material: Material; // dropdown options
-    amount: number;
-    truckWeightNet: number;
-    truckWeightGross: number;
+import type {Truck} from "./Truck.ts";
+
+export interface DeliveryAppointment {
+    appointmentId: string;
+    truck: Truck;
+    amountToBeDelivered: number;
+    materialToBeDelivered: string;
+    appointmentTime: string;
+    actualArrivalTime?: string;
+    departureTime?: string;
+    completed: boolean;
+    isOnSite: boolean;
 }

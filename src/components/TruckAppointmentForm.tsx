@@ -1,8 +1,8 @@
-import type {Appointment} from "../types/Appointment.ts";
+import type {AppointmentCreation} from "../types/AppointmentCreation.ts";
 import {Box, TextField} from "@mui/material";
 
 interface TruckAppointmentFormProps {
-    form: Appointment;
+    form: AppointmentCreation;
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
     onSubmit: () => void;
     isLoading: boolean;
