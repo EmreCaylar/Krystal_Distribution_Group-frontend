@@ -1,5 +1,3 @@
-import type {Truck} from "./Truck.ts";
-
 export enum Material {
     CEMENT = "CEMENT",
     GYPSIUM = "GYPSIUM",
@@ -10,7 +8,7 @@ export enum Material {
 export interface AppointmentCreation {
     sellerId: string;
     appointmentDateTime: string;
-    truck: Truck;
+    licensePlate: string;
     material: Material; // dropdown options
     amount: number;
     truckWeightNet: number;

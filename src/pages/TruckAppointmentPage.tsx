@@ -11,7 +11,7 @@ const TruckAppointmentPage = () => {
     const [form, setForm] = useState<AppointmentCreation>({
         sellerId: '',
         appointmentDateTime: '',
-        truck: {licensePlate: ''},
+        licensePlate: '',
         material: Material.CEMENT, // default option
         amount: 0,
         truckWeightNet: 0,
@@ -50,7 +50,7 @@ const TruckAppointmentPage = () => {
                 <TextField
                     label="License Plate"
                     name="licensePlate"
-                    value={form.truck.licensePlate}
+                    value={form.licensePlate}
                     onChange={handleChange}
                 />
                 <TextField

@@ -9,5 +9,5 @@ export interface DeliveryAppointment {
     actualArrivalTime?: string;
     departureTime?: string;
     completed: boolean;
-    isOnSite: boolean;
+    onSite: boolean;
 }

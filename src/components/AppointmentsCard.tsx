@@ -19,6 +19,7 @@ const AppointmentCard = ({ appointment }: AppointmentCardProps) => {
                 justifyContent: "space-between",
                 p: 2,
                 borderRadius: 3,
+                bgcolor: "#7c7878"
             }}
         >
             {/* Left side: truck + material */}
@@ -51,14 +52,33 @@ const AppointmentCard = ({ appointment }: AppointmentCardProps) => {
                         })
                         : "—"}
                 </Typography>
+                <Typography variant="body2">
+                    On site:{" "}
+                    {appointment.onSite
+                        ? "Yes"
+                        : "No"}
+                </Typography>
             </Box>
 
             {/* Right side: status */}
             <Chip
-                label={appointment.completed ? "Completed" : "Pending"}
-                color={appointment.completed ? "success" : isLate ? "error" : "warning"}
+                label={
+                    appointment.completed
+                        ? "Completed"
+                        : appointment.actualArrivalTime
+                            ? "In Progress"
+                            : "Awaiting arrival"
+                }
+                color={
+                    appointment.completed
+                        ? "success"          // green
+                        : appointment.actualArrivalTime
+                            ? "info"            // light green-ish
+                            : "warning"         // orange
+                }
                 sx={{ ml: 2 }}
             />
+
         </Card>
     );
 };
