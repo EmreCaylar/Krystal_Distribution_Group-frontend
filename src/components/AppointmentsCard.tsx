@@ -1,4 +1,4 @@
-import { Card, CardContent, Typography, Chip, Box, Divider } from "@mui/material";
+import { Card, Typography, Chip, Box, Divider } from "@mui/material";
 import type { DeliveryAppointment } from "../types/Appointment";
 
 interface AppointmentCardProps {
@@ -58,6 +58,9 @@ const AppointmentCard = ({ appointment }: AppointmentCardProps) => {
                         ? "Yes"
                         : "No"}
                 </Typography>
+                {isLate && (
+                    <Chip label="Late" color="error" size="small" sx={{ mt: 0.5 }} />
+                )}
             </Box>
 
             {/* Right side: status */}

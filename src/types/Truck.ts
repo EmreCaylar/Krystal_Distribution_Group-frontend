@@ -1,3 +1,5 @@
 export interface Truck{
-    licensePlate: string
+    licensePlate: string;
+    grossWeight: number;
+    netWeight: number;
 }
