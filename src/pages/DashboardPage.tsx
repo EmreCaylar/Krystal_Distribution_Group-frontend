@@ -6,14 +6,17 @@ import { useFetchInSiteTrucks } from '../hooks/useFetchInSiteTrucks';
 import { Link } from 'react-router-dom';
 import {useFetchWarehouses} from "../hooks/useFetchWarehouses.ts";
 import DashboardAppointmentsCard from "../components/DashboardAppointmentsCard.tsx";
-import WarehousesCard from "../components/DashboardWarehouseCard.tsx";
+import DashboardWarehousesCard from "../components/DashboardWarehouseCard.tsx";
+import {useFetchPurchaseOrders} from "../hooks/useFetchOrders.ts";
+import DashboardPurchaseOrdersCard from "../components/DashboardOrdersCard.tsx";
 const DashboardPage = () => {
     const [selectedDate, setSelectedDate] = useState<string>(() => new Date().toLocaleDateString('en-CA'));
 
     const { data: appointments = [] } = useAppointments(selectedDate);
     const { data: trucksOnSite } = useFetchInSiteTrucks(selectedDate);
     const { data: warehouses = [] } = useFetchWarehouses();
-    console.log(warehouses)
+    const { data: orders = [] } = useFetchPurchaseOrders(selectedDate);
+    console.log(orders)
     return (
         <PageLayout title="Dashboard">
             <Stack direction="column" >
@@ -26,7 +29,13 @@ const DashboardPage = () => {
                     />
                 </Grid>
                 <Grid item xs={12}>
-                    <WarehousesCard warehouses={warehouses} />
+                    <DashboardWarehousesCard warehouses={warehouses} />
+                </Grid>
+                <Grid item xs={12}>
+                    <DashboardPurchaseOrdersCard
+                        selectedDate={selectedDate}
+                        purchaseOrders={orders ?? []}
+                    />
                 </Grid>
             </Stack>
         </PageLayout>

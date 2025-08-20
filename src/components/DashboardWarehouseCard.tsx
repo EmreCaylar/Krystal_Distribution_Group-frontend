@@ -6,7 +6,7 @@ interface WarehousesCardProps {
   warehouses: any[];
 }
 
-const WarehousesCard: React.FC<WarehousesCardProps> = ({ warehouses }) => {
+const DashboardWarehousesCard: React.FC<WarehousesCardProps> = ({ warehouses }) => {
   const totalWarehouses = warehouses.length;
   const totalCapacity = warehouses.reduce((sum, w) => sum + w.capacityInKT, 0);
 
@@ -20,7 +20,7 @@ const WarehousesCard: React.FC<WarehousesCardProps> = ({ warehouses }) => {
   );
 
   return (
-    <Paper sx={{ p: 3, display: 'flex', justifyContent: 'space-between', '&:hover': { boxShadow: 6 } }}>
+    <Paper sx={{ p: 3, display: 'flex',  mb: 2, justifyContent: 'space-between', '&:hover': { boxShadow: 6 } }}>
         <Link to="/floorplan" style={{ textDecoration: 'none', flex: 1, display: 'flex', justifyContent: 'space-between' }}>
           <Box sx={{ width: 200, mr: 2 }} />
 
@@ -43,4 +43,4 @@ const WarehousesCard: React.FC<WarehousesCardProps> = ({ warehouses }) => {
   );
 };
 
-export default WarehousesCard;
+export default DashboardWarehousesCard;

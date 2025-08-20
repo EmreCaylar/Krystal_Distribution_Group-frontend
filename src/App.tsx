@@ -23,7 +23,7 @@ function App() {
                         <Route path="/appointments" element={<AppointmentsPage />}/>{/*✅*/}
                         <Route path="/dashboard" element={<DashboardPage />} />{/*✅*/}
                         <Route path="/floorplan" element={<Floorplan />} />{/*✅*/}
-                        <Route path="/po" element={<PoPage />} />
+                        <Route path="/orders" element={<PoPage />} />
                     </Routes>
                 </BrowserRouter>
             </SecurityContextProvider>
