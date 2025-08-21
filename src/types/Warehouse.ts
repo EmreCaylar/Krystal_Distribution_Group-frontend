@@ -8,5 +8,5 @@ export interface Warehouse {
     rawMaterial: RawMaterial;
     seller: Seller;
     currentCapacity: number;
-    activity: WarehouseActivity
+    activity: WarehouseActivity[]
 }

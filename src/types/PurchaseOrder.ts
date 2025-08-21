@@ -1,4 +1,3 @@
-import type {Seller} from "./Seller.ts";
 import type {ShippingOrder} from "./ShippingOrder.ts";
 
 interface MaterialLines {
@@ -8,11 +7,11 @@ interface MaterialLines {
 }
 
 export interface PurchaseOrder {
-    poId: string;
-    buyer: string;
-    materialLines: MaterialLines[];
-    date: Date;
-    seller: Seller
+    id: string;
+    buyerId: string;
+    materials: MaterialLines[];
+    pickUpDateTime: Date;
+    sellerId: string
 
-    shippingOrder?: ShippingOrder | null;
+    shippingOrderDto?: ShippingOrder | null;
 }

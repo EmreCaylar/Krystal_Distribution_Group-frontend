@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import React from 'react';
 import {Box, Typography, Chip, Grid, TextField, CircularProgress, Stack, Drawer, Divider} from '@mui/material';
 import PageLayout from '../layouts/PageLayout';
@@ -14,7 +14,7 @@ const AppointmentsPage = () => {
         return today.toLocaleDateString('en-CA'); // YYYY-MM-DD in local timezone
     });
 
-    const { data: appointments = [], isLoading, isError } = useAppointments(selectedDate);
+    const { data: appointments = [], isLoading } = useAppointments(selectedDate);
     const { data: trucksOnSite, isLoading: onSiteLoading, isError: onSiteError } = useFetchInSiteTrucks(selectedDate);
     // console.log("appointments:", appointments)
     const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -63,7 +63,8 @@ const AppointmentsPage = () => {
             {appointments?.length > 0 && (
                 <Grid container spacing={2}>
                     {appointments.map((appt: DeliveryAppointment) => (
-                        <Grid item xs={12} key={appt.appointmentId} onClick={() => handleOpenDrawer(appt)}>
+                        <Grid columns={12} key={appt.appointmentId}
+                               onClick={() => handleOpenDrawer(appt)}>
                             <AppointmentsCard appointment={appt} />
                         </Grid>
                     ))}

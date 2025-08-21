@@ -1,22 +1,19 @@
-import { Stack, Typography, Box } from "@mui/material";
+// PageLayout.tsx
+import { Box, Typography } from "@mui/material";
+import type {ReactNode} from "react";
 
-interface PageLayoutProps {
+type PageLayoutProps = {
     title: string;
-    children: React.ReactNode;
-    backgroundColor?: string; // optional prop to customize background
-}
+    children: ReactNode;
+};
 
-const PageLayout = ({ title, children, backgroundColor = "#444343" }: PageLayoutProps) => {
+const PageLayout = ({ title, children }: PageLayoutProps) => {
     return (
-        <Box sx={{ backgroundColor, minHeight: "100vh", p: 4 }}>
-            <Stack sx={{ mt: 6, width: { xs: "100%", lg: "80%" }, mx: "auto" }}>
-                <Typography sx={{ mb: 6 }} variant="h5">
-                    {title}
-                </Typography>
-                <Stack>
-                    {children}
-                </Stack>
-            </Stack>
+        <Box sx={{ p: 3, bgcolor: "#f7f7f7", minHeight: "100vh" }}>
+            <Typography variant="h4" sx={{ mb: 3, fontWeight: 600 }}>
+                {title}
+            </Typography>
+            {children}
         </Box>
     );
 };

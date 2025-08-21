@@ -1,6 +1,4 @@
-import React from 'react';
 import Header from "./components/Header";
-import MainPage from "./pages/MainPage";
 import AppointmentsPage from "./pages/AppointmentsPage.tsx";
 
 import {BrowserRouter, Routes, Route} from "react-router-dom";
@@ -28,18 +26,6 @@ function App() {
                 </BrowserRouter>
             </SecurityContextProvider>
         </QueryClientProvider>
-        // <Box sx={{backgroundColor:"red"}}>
-        //
-        //     <Header />
-        //
-        //
-        //     <Stack direction="row" spacing={2} justifyContent="space-between">
-        //     <RightBar />
-        //     <Middle />
-        //     <Left />
-        //     </Stack>
-        //
-        // </Box>
     );
 }
 

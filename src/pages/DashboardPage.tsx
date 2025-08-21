@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {Grid, Stack} from '@mui/material';
 import PageLayout from '../layouts/PageLayout';
 import { useAppointments } from '../hooks/useFetchAppointments';
 import { useFetchInSiteTrucks } from '../hooks/useFetchInSiteTrucks';
-import { Link } from 'react-router-dom';
+
 import {useFetchWarehouses} from "../hooks/useFetchWarehouses.ts";
 import DashboardAppointmentsCard from "../components/DashboardAppointmentsCard.tsx";
 import DashboardWarehousesCard from "../components/DashboardWarehouseCard.tsx";
@@ -20,7 +20,7 @@ const DashboardPage = () => {
     return (
         <PageLayout title="Dashboard">
             <Stack direction="column" >
-                <Grid item xs={12}>
+                <Grid columns={12}>
                     <DashboardAppointmentsCard
                         selectedDate={selectedDate}
                         setSelectedDate={setSelectedDate}
@@ -28,10 +28,10 @@ const DashboardPage = () => {
                         trucksOnSite={trucksOnSite}
                     />
                 </Grid>
-                <Grid item xs={12}>
+                <Grid columns={12}>
                     <DashboardWarehousesCard warehouses={warehouses} />
                 </Grid>
-                <Grid item xs={12}>
+                <Grid columns={12}>
                     <DashboardPurchaseOrdersCard
                         selectedDate={selectedDate}
                         purchaseOrders={orders ?? []}

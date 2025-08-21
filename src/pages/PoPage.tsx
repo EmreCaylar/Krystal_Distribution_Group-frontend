@@ -1,62 +1,72 @@
 import React, { useState } from "react";
-
 import {
     Box,
-    Typography,
     Grid,
-    Chip,
-    CircularProgress,
-    Stack,
     Tabs,
     Tab,
-    Divider,
+    TextField, CircularProgress, Typography,
 } from "@mui/material";
+import dayjs from "dayjs";
 import PageLayout from "../layouts/PageLayout";
 import type { PurchaseOrder } from "../types/PurchaseOrder";
-import type {Seller} from "../types/Seller.ts";
-// import { useFetchPurchaseOrders } from "../hooks/useFetchPurchaseOrders"; // create this hook
+import { useFetchPurchaseOrders } from "../hooks/useFetchOrders.ts";
+import PurchaseOrderCard from "../components/PurchaseOrderCard.tsx";
 
 const PurchaseOrdersPage = () => {
-    // const { data: purchaseOrders = [], isLoading, isError } = useFetchPurchaseOrders();
+    const [selectedDate, setSelectedDate] = useState<string>(dayjs().format("YYYY-MM-DD"));
 
-    const seller: Seller = {
-        sellerId: "b239f3d4-1c24-4a78-8dd3-3bb21f78e203",
-        sellerName: "Global Cement Ltd."
+    const { data: purchaseOrders = [], isLoading, isError } = useFetchPurchaseOrders(selectedDate);
+    const handleDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setSelectedDate(event.target.value);
     };
+    type TabValue =
+        | "all"
+        | "filled"
+        | "outstanding"
+        | "awaitingArrival"
+        | "arrived"
+        | "loading"
+        | "readyForDeparture"
+        | "departed"
+        | "issue";
 
-// Example purchase order
-    const purchaseOrders: PurchaseOrder[] = [{
-        poId: "PO-2025-001",
-        buyer: "MineralFlow Industries",
-        date: new Date("2025-08-21"),
-        seller: seller,
-        materialLines: [
-            {
-                material: "Cement",
-                amountInTons: 100,
-                pricePerTonn: 80
-            },
-            {
-                material: "Sand",
-                amountInTons: 200,
-                pricePerTonn: 25
-            }
-        ]
-    }];
-
-    const [tab, setTab] = useState<"all" | "filled" | "outstanding">("all");
+    const [tab, setTab] = useState<TabValue>("all");
 
     const handleChange = (_: React.SyntheticEvent, newValue: "all" | "filled" | "outstanding") => {
         setTab(newValue);
     };
 
-    // Filtering logic
+    console.log(purchaseOrders)
+    // Safe filtering logic
     const filteredOrders = purchaseOrders.filter((po) => {
-        if (tab === "all") return true;
-        if (tab === "filled") return po.materialLines.every((line) => line.amountInTons === 0); // example
-        if (tab === "outstanding") return po.materialLines.some((line) => line.amountInTons > 0);
-        return true;
+        const status = po.shippingOrderDto?.status || "";
+        const pickUpDate = po.pickUpDateTime ? dayjs(po.pickUpDateTime).format("YYYY-MM-DD") : null;
+
+        // Filter by tab
+        let matchesTab = true;if (tab === "filled")
+            matchesTab = status === "READY_FOR_DEPARTURE" || status === "DEPARTED";
+
+        if (tab === "outstanding")
+            matchesTab = status !== "READY_FOR_DEPARTURE" && status !== "DEPARTED";
+
+        if (tab === "arrived") matchesTab = status === "ARRIVED";
+        if (tab === "loading") matchesTab = ["READY_FOR_LOADING", "BUNKERING_AND_INSPECTION"].includes(status);
+        if (tab === "readyForDeparture") matchesTab = status === "READY_FOR_DEPARTURE";
+        if (tab === "departed") matchesTab = status === "DEPARTED";
+        if (tab === "issue") matchesTab = status === "ISSUE_DURING_LOADING";
+        if (tab === "awaitingArrival") {
+            // Orders without a shippingOrderDto
+            matchesTab = !po.shippingOrderDto;
+        }
+        // Filter by date
+        let matchesDate = true;
+        if (selectedDate && pickUpDate) {
+            matchesDate = pickUpDate === selectedDate;
+        }
+
+        return matchesTab && matchesDate;
     });
+
 
     return (
         <PageLayout title="Purchase Orders">
@@ -64,72 +74,70 @@ const PurchaseOrdersPage = () => {
                 <Tabs value={tab} onChange={handleChange}>
                     <Tab label={`All (${purchaseOrders.length})`} value="all" />
                     <Tab
-                        label={`Filled (${purchaseOrders.filter((po) =>
-                            po.materialLines.every((line) => line.amountInTons === 0)
+                        label={`Filled (${purchaseOrders.filter(po =>
+                            ["READY_FOR_DEPARTURE", "DEPARTED"].includes(po.shippingOrderDto?.status || "")
                         ).length})`}
                         value="filled"
                     />
+
                     <Tab
-                        label={`Outstanding (${purchaseOrders.filter((po) =>
-                            po.materialLines.some((line) => line.amountInTons > 0)
+                        label={`Outstanding (${purchaseOrders.filter(po =>
+                            !["READY_FOR_DEPARTURE", "DEPARTED"].includes(po.shippingOrderDto?.status || "")
                         ).length})`}
                         value="outstanding"
                     />
+                    <Tab
+                        label={`Awaiting Arrival (${purchaseOrders.filter(po => !po.shippingOrderDto).length})`}
+                        value="awaitingArrival"
+                    />
+                    <Tab
+                        label={`Arrived (${purchaseOrders.filter(po => po.shippingOrderDto?.status === "ARRIVED").length})`}
+                        value="arrived"
+                    />
+                    <Tab
+                        label={`Loading (${purchaseOrders.filter(po =>
+                            ["READY_FOR_LOADING", "BUNKERING_AND_INSPECTION"].includes(po.shippingOrderDto?.status || "")
+                        ).length})`}
+                        value="loading"
+                    />
+                    <Tab
+                        label={`Ready for Departure (${purchaseOrders.filter(po => po.shippingOrderDto?.status === "READY_FOR_DEPARTURE").length})`}
+                        value="readyForDeparture"
+                    />
+                    <Tab
+                        label={`Departed (${purchaseOrders.filter(po => po.shippingOrderDto?.status === "DEPARTED").length})`}
+                        value="departed"
+                    />
+                    <Tab
+                        label={`Issues (${purchaseOrders.filter(po => po.shippingOrderDto?.status === "ISSUE_DURING_LOADING").length})`}
+                        value="issue"
+                    />
                 </Tabs>
+
             </Box>
+            <TextField
+                type="date"
+                label="Filter by Date"
+                value={selectedDate}
+                onChange={handleDateChange}
+                InputLabelProps={{ shrink: true }}
+                sx={{ bgcolor: "#fcfcfc", width: 200, mr: 2 }}
+            />
+            {isLoading && (
+                <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
+                    <CircularProgress />
+                </Box>
+            )}
 
-            {/*{isLoading && (*/}
-            {/*    <Box sx={{ display: "flex", justifyContent: "center", padding: 4 }}>*/}
-            {/*        <CircularProgress />*/}
-            {/*    </Box>*/}
-            {/*)}*/}
-
-            {/*{isError && (*/}
-            {/*    <Typography color="error">Failed to load purchase orders.</Typography>*/}
-            {/*)}*/}
-
-            {/*{!isLoading && filteredOrders.length === 0 && (*/}
-            {/*    <Typography>No purchase orders found.</Typography>*/}
-            {/*)}*/}
-
+            {isError && (
+                <Typography color="error" sx={{ mt: 4 }}>
+                    Failed to load purchase orders.
+                </Typography>
+            )}
             <Grid container spacing={2} sx={{ mt: 2 }}>
                 {filteredOrders.map((po: PurchaseOrder) => (
-                    <Grid item xs={12} md={6} key={po.poId}>
-                        <Box
-                            sx={{
-                                border: "1px solid #ccc",
-                                borderRadius: 2,
-                                p: 2,
-                                bgcolor: "#fafafa",
-                            }}
-                        >
-                            <Typography variant="h6">{po.poId}</Typography>
-                            <Typography variant="body2" color="text.secondary">
-                                Seller: {po.seller.sellerName}
-                            </Typography>
-                            <Typography variant="body2">
-                                Buyer: {po.buyer}
-                            </Typography>
-                            <Divider sx={{ my: 1 }} />
-                            {po.materialLines.map((line, idx) => (
-                                <Typography key={idx} variant="body2">
-                                    {line.material} – {line.amountInTons}t @ {line.pricePerTonn} €/t
-                                </Typography>
-                            ))}
-                            <Chip
-                                label={
-                                    po.materialLines.every((line) => line.amountInTons === 0)
-                                        ? "Filled"
-                                        : "Outstanding"
-                                }
-                                color={
-                                    po.materialLines.every((line) => line.amountInTons === 0)
-                                        ? "success"
-                                        : "warning"
-                                }
-                                sx={{ mt: 1 }}
-                            />
-                        </Box>
+                    <Grid columns={12} rowSpacing={6} key={po.id}>
+                        <PurchaseOrderCard po={po} />
                     </Grid>
                 ))}
             </Grid>
