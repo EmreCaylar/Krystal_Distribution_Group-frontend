@@ -18,7 +18,7 @@ function App() {
                 <BrowserRouter>
                     <Header />
                     <Routes>
-                        <Route path="/" element={<MainPage/>}/>
+                        <Route path="/" element={<DashboardPage/>}/>
                         <Route path="/appointment/new" element={<TruckAppointmentPage />}/>{/*✅*/}
                         <Route path="/appointments" element={<AppointmentsPage />}/>{/*✅*/}
                         <Route path="/dashboard" element={<DashboardPage />} />{/*✅*/}

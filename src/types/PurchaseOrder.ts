@@ -1,4 +1,5 @@
 import type {Seller} from "./Seller.ts";
+import type {ShippingOrder} from "./ShippingOrder.ts";
 
 interface MaterialLines {
     material: string;
@@ -12,4 +13,6 @@ export interface PurchaseOrder {
     materialLines: MaterialLines[];
     date: Date;
     seller: Seller
+
+    shippingOrder?: ShippingOrder | null;
 }
