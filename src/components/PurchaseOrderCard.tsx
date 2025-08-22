@@ -19,7 +19,7 @@ const PurchaseOrderCard = ({ po }: { po: PurchaseOrder }) => {
 
     return (
         <Box sx={{ border: "1px solid #ccc", borderRadius: 2, p: 2, bgcolor: "#fff" }}>
-            <Typography variant="h6">{po.id}</Typography>
+            <Typography variant="h6">Vessel: {po.id}</Typography>
             <Typography variant="body2" color="text.secondary">
                 Seller: {po.sellerId}
             </Typography>

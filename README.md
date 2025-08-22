@@ -1,69 +1,35 @@
-# React + TypeScript + Vite
+# Krystal Distribution Group Client
+### Main page (everyone has access)
+#### Customers view
+![img.png](img.png)
+#### Manager view
+![img_2.png](img_2.png)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Page accessible as a customer (username: customer, password: password)
+![img_1.png](img_1.png)
 
-Currently, two official plugins are available:
+## Pages accessible as a manager (username: manager, password: password)
+### Dashboard
+The date picker will fetch data based on the selected data . The data shown on this page is using polling and is updated every 
+10 seconds.
+![img_3.png](img_3.png)
+### Appointments page
+Appointments are shown based on the selected date. Important information can be found on the card itself, for a more detailed 
+clicking on the appointment will open a drawer on the right for all information.
+![img_5.png](img_5.png)
+### Floorplan page
+All warehouses are shown, color coded on their current stock. Selecting a seller at the top will hatch (arceren) the warehouses 
+not owned by that seller. Also here you can click to see the full history of activities using the drawer.
+![img_6.png](img_6.png)
+### Orders page
+Here you will find the purchase orders and shipping orders. Orders can be filtered on: 
+1. Filled
+2. Outstanding
+3. Awaiting arrival
+4. Arrived
+5. Loading
+6. Ready for departure
+7. Departed
+8. Issues
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+![img_8.png](img_8.png)
