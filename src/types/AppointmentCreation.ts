@@ -2,7 +2,7 @@ export enum Material {
     CEMENT = "CEMENT",
     GYPSIUM = "GYPSIUM",
     PETCOKE = "Petcoke",
-    IRONORE = "Iron ore",
+    IRONORE = "Ironore",
     SLAG = "Slag"
 }
 export interface AppointmentCreation {

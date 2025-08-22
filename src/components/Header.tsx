@@ -1,5 +1,5 @@
 import { AppBar, Toolbar, Typography, CardMedia, styled, Stack, IconButton, Button } from "@mui/material";
-import { useContext } from "react";
+import React, { useContext } from "react";
 import SecurityContext from "../context/SecurityContext";
 import { Link } from "react-router-dom";
 import DashboardIcon from '@mui/icons-material/Dashboard';
@@ -33,7 +33,7 @@ export default function Header() {
                 <Stack direction="row" spacing={2} alignItems="center">
                     <IconButton
                         component={Link}
-                        to="/dashboard"
+                        to="/"
                         size="medium"
                         color="inherit"
                     >
